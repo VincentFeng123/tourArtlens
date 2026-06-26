@@ -1,0 +1,72 @@
+{
+  "model": "vr_art_gallery_01.glb",
+  "note": "Camera waypoints captured via the index.html explorer (press L). position/lookAt are world-space [x, y, z]. Order follows a clockwise perimeter loop of the gallery (north -> east -> south walls). The west wall is the entrance and intentionally has no artworks.",
+  "waypoints": [
+    {
+      "id": "start",
+      "label": "User start",
+      "position": [-9.951, 0.959, 0.0],
+      "lookAt": [-8.953, 1.015, 0.003]
+    },
+    {
+      "id": "title",
+      "label": "ArtLens Exploration — title (big black text)",
+      "position": [-6.037, 0.968, -0.002],
+      "lookAt": [-7.037, 0.974, -0.003]
+    },
+    {
+      "id": "artwork-1",
+      "label": "Artwork 1 (north wall)",
+      "position": [-8.136, 0.96, -5.986],
+      "lookAt": [-8.14, 0.964, -4.986]
+    },
+    {
+      "id": "artwork-2",
+      "label": "Artwork 2 (north wall)",
+      "position": [-1.007, 0.966, -5.837],
+      "lookAt": [-1.003, 0.968, -4.837]
+    },
+    {
+      "id": "artwork-3",
+      "label": "Artwork 3 (north wall)",
+      "position": [7.148, 0.972, -5.904],
+      "lookAt": [7.144, 0.97, -4.904]
+    },
+    {
+      "id": "artwork-4",
+      "label": "Artwork 4 (east wall)",
+      "position": [9.804, 1.009, -3.15],
+      "lookAt": [8.804, 1.009, -3.148]
+    },
+    {
+      "id": "artwork-5",
+      "label": "Artwork 5 (east wall)",
+      "position": [9.808, 1.009, 0.06],
+      "lookAt": [8.808, 1.009, 0.061]
+    },
+    {
+      "id": "artwork-6",
+      "label": "Artwork 6 (east wall)",
+      "position": [9.812, 1.009, 3.363],
+      "lookAt": [8.812, 1.009, 3.365]
+    },
+    {
+      "id": "artwork-7",
+      "label": "Artwork 7 (south wall)",
+      "position": [6.835, 1.006, 5.992],
+      "lookAt": [6.835, 1.008, 4.992]
+    },
+    {
+      "id": "artwork-8",
+      "label": "Artwork 8 (south wall)",
+      "position": [-0.957, 1.006, 5.992],
+      "lookAt": [-0.957, 1.008, 4.992]
+    },
+    {
+      "id": "artwork-9",
+      "label": "Artwork 9 (south wall)",
+      "position": [-7.749, 1.006, 5.992],
+      "lookAt": [-7.749, 1.008, 4.992]
+    }
+  ]
+}

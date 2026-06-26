@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>GLB Explorer — vr_art_gallery_01</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #0b0d10; }
+  canvas { display: block; }
+
+  #ui, #ui * { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+
+  /* Live HUD (top-left) */
+  #hud {
+    position: fixed; top: 12px; left: 12px; z-index: 10;
+    padding: 10px 12px; border-radius: 10px;
+    background: rgba(12,14,18,0.72); backdrop-filter: blur(6px);
+    border: 1px solid rgba(255,255,255,0.08);
+    color: #cfe3ff; font-size: 12px; line-height: 1.5; min-width: 230px;
+    pointer-events: none; user-select: none;
+  }
+  #hud .lbl { color: #6f8197; }
+  #hud .val { color: #e8f1ff; }
+  #hud .fps { color: #7fd1a0; }
+
+  /* Capture panel (bottom-left) — appears when L is pressed */
+  #capture {
+    position: fixed; bottom: 12px; left: 12px; z-index: 10;
+    max-width: 440px; padding: 12px 14px; border-radius: 10px;
+    background: rgba(12,14,18,0.86); backdrop-filter: blur(6px);
+    border: 1px solid rgba(122,162,247,0.35);
+    color: #dbe7ff; font-size: 12px; line-height: 1.55;
+    white-space: pre-wrap; word-break: break-word;
+    opacity: 0; transform: translateY(8px); transition: opacity .18s, transform .18s;
+  }
+  #capture.show { opacity: 1; transform: translateY(0); }
+  #capture .title { color: #7aa2f7; font-weight: 600; margin-bottom: 6px; }
+  #capture .copied { color: #7fd1a0; }
+
+  /* Crosshair */
+  #crosshair {
+    position: fixed; top: 50%; left: 50%; z-index: 5;
+    width: 14px; height: 14px; margin: -7px 0 0 -7px;
+    pointer-events: none; opacity: 0; transition: opacity .2s;
+  }
+  #crosshair.show { opacity: 0.8; }
+  #crosshair::before, #crosshair::after {
+    content: ""; position: absolute; background: rgba(255,255,255,0.85);
+  }
+  #crosshair::before { left: 6px; top: 0; width: 2px; height: 14px; }
+  #crosshair::after  { top: 6px; left: 0; height: 2px; width: 14px; }
+
+  /* Start / pause overlay */
+  #blocker {
+    position: fixed; inset: 0; z-index: 20;
+    display: flex; align-items: center; justify-content: center;
+    background: radial-gradient(120% 120% at 50% 40%, rgba(20,24,32,0.55), rgba(8,10,13,0.86));
+    cursor: pointer;
+  }
+  #blocker.hidden { display: none; }
+  #panel {
+    text-align: center; color: #e8f1ff; max-width: 560px; padding: 28px 32px;
+    border-radius: 16px; background: rgba(14,17,23,0.7);
+    border: 1px solid rgba(255,255,255,0.08); backdrop-filter: blur(10px);
+  }
+  #panel h1 { font: 600 20px/1.3 ui-monospace, Menlo, monospace; margin: 0 0 4px; letter-spacing: .3px; }
+  #panel .sub { color: #8aa0b8; font: 13px/1.5 ui-monospace, Menlo, monospace; margin-bottom: 20px; }
+  #panel .keys {
+    display: grid; grid-template-columns: auto 1fr; gap: 6px 16px;
+    text-align: left; font: 13px/1.6 ui-monospace, Menlo, monospace; margin: 0 auto 22px; width: fit-content;
+  }
+  #panel .keys kbd {
+    background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.14);
+    border-bottom-width: 2px; border-radius: 6px; padding: 1px 7px; color: #e8f1ff; font-size: 12px;
+  }
+  #panel .keys .d { color: #8aa0b8; }
+  #panel .cta {
+    display: inline-block; padding: 10px 22px; border-radius: 10px;
+    background: #7aa2f7; color: #0b0d10; font: 600 14px ui-monospace, Menlo, monospace;
+  }
+  #panel .hint { margin-top: 14px; color: #6f8197; font: 12px ui-monospace, Menlo, monospace; }
+
+  /* Loading bar */
+  #loading {
+    position: fixed; left: 50%; bottom: 64px; transform: translateX(-50%); z-index: 21;
+    width: min(420px, 80vw); color: #cfe3ff; font: 12px ui-monospace, Menlo, monospace; text-align: center;
+  }
+  #loading.hidden { display: none; }
+  #bar { height: 6px; border-radius: 3px; background: rgba(255,255,255,0.1); overflow: hidden; margin-top: 8px; }
+  #bar > i { display: block; height: 100%; width: 0%; background: #7aa2f7; transition: width .15s; }
+</style>
+</head>
+<body>
+<div id="ui">
+  <div id="hud">
+    <div><span class="lbl">pos&nbsp;&nbsp;</span> <span class="val" id="h-pos">—</span></div>
+    <div><span class="lbl">look </span> <span class="val" id="h-dir">—</span></div>
+    <div><span class="lbl">speed</span> <span class="val" id="h-spd">—</span></div>
+    <div><span class="lbl">fps&nbsp;&nbsp;</span> <span class="fps" id="h-fps">—</span></div>
+  </div>
+
+  <div id="capture"></div>
+
+  <div id="crosshair"></div>
+
+  <div id="loading"><span id="load-txt">Loading model…</span><div id="bar"><i></i></div></div>
+
+  <div id="blocker">
+    <div id="panel">
+      <h1>GLB Explorer</h1>
+      <div class="sub">vr_art_gallery_01.glb</div>
+      <div class="keys">
+        <span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></span><span class="d">move / strafe</span>
+        <span><kbd>Space</kbd> / <kbd>Shift</kbd></span><span class="d">up / down</span>
+        <span><kbd>Mouse</kbd></span><span class="d">look around</span>
+        <span><kbd>Wheel</kbd></span><span class="d">adjust speed &nbsp;·&nbsp; hold <kbd>Alt</kbd> = slow</span>
+        <span><kbd>G</kbd></span><span class="d">toggle ground / fly mode</span>
+        <span><kbd>L</kbd></span><span class="d">log current position</span>
+        <span><kbd>Esc</kbd></span><span class="d">release mouse</span>
+      </div>
+      <div class="cta" id="cta">Loading…</div>
+      <div class="hint" id="blocker-hint"></div>
+    </div>
+  </div>
+</div>
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.184.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.184.0/examples/jsm/"
+  }
+}
+</script>
+
+<script type="module">
+import * as THREE from 'three';
+import { PointerLockControls } from 'three/addons/controls/PointerLockControls.js';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
+import { KTX2Loader } from 'three/addons/loaders/KTX2Loader.js';
+import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+const CDN = 'https://cdn.jsdelivr.net/npm/three@0.184.0/examples/jsm/';
+const MODEL_URL = 'vr_art_gallery_01.glb';
+
+// ---------- DOM ----------
+const elPos = document.getElementById('h-pos');
+const elDir = document.getElementById('h-dir');
+const elSpd = document.getElementById('h-spd');
+const elFps = document.getElementById('h-fps');
+const elCap = document.getElementById('capture');
+const elCross = document.getElementById('crosshair');
+const elBlocker = document.getElementById('blocker');
+const elHint = document.getElementById('blocker-hint');
+const elCta = document.getElementById('cta');
+const elLoading = document.getElementById('loading');
+const elLoadTxt = document.getElementById('load-txt');
+const elBar = document.querySelector('#bar > i');
+
+// ---------- Renderer / Scene / Camera ----------
+const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.setSize(window.innerWidth, window.innerHeight);
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.0;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+document.body.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x0b0d10);
+
+const camera = new THREE.PerspectiveCamera(70, window.innerWidth / window.innerHeight, 0.05, 5000);
+camera.position.set(0, 1.6, 4);
+
+// Image-based lighting so PBR materials read correctly even if the GLB ships no lights.
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+pmrem.dispose(); // internal render targets are no longer needed once the env is baked
+
+// Supplemental analytic lights (harmless if the model is fully textured/emissive).
+scene.add(new THREE.HemisphereLight(0xffffff, 0x444455, 1.2));
+const sun = new THREE.DirectionalLight(0xffffff, 1.5);
+sun.position.set(5, 10, 7);
+scene.add(sun);
+
+// ---------- Controls (mouse look) ----------
+const controls = new PointerLockControls(camera, renderer.domElement);
+scene.add(controls.object);
+
+controls.addEventListener('lock', () => {
+  elBlocker.classList.add('hidden');
+  elCross.classList.add('show');
+});
+controls.addEventListener('unlock', () => {
+  elBlocker.classList.remove('hidden');
+  elCross.classList.remove('show');
+  clearKeys();
+});
+elBlocker.addEventListener('click', () => { if (modelReady) controls.lock(); });
+
+// ---------- Movement state ----------
+const keys = Object.create(null);
+let baseSpeed = 3.5;       // metres / second
+let groundMode = false;    // when true, WASD stays on the XZ plane
+
+document.addEventListener('keydown', (e) => {
+  // Don't swallow browser shortcuts (e.g. Cmd/Ctrl combos).
+  if (e.metaKey || e.ctrlKey) return;
+
+  keys[e.code] = true;
+
+  if (e.code === 'KeyL') { capturePosition(); }
+  if (e.code === 'KeyG') {
+    groundMode = !groundMode;
+    flash(`Mode: ${groundMode ? 'GROUND (WASD locked to floor plane)' : 'FREE-FLY'}`);
+  }
+  // Prevent Space/arrows from scrolling the page.
+  if (['Space', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.code)) e.preventDefault();
+});
+document.addEventListener('keyup', (e) => { keys[e.code] = false; });
+
+// Releasing a key while the window is unfocused (Cmd-Tab, app switch, devtools, Esc)
+// never delivers a keyup, which would strand that key as "held" and drift the camera on
+// the next lock. Clear all key state whenever focus or page visibility is lost.
+function clearKeys() { for (const k in keys) keys[k] = false; }
+window.addEventListener('blur', clearKeys);
+document.addEventListener('visibilitychange', () => { if (document.hidden) clearKeys(); });
+
+// Wheel adjusts base speed (only meaningful while exploring).
+window.addEventListener('wheel', (e) => {
+  if (!controls.isLocked) return;
+  const factor = e.deltaY < 0 ? 1.15 : 1 / 1.15;
+  baseSpeed = THREE.MathUtils.clamp(baseSpeed * factor, 0.2, 200);
+}, { passive: true });
+
+// ---------- Position capture (L) ----------
+const _dir = new THREE.Vector3();
+function capturePosition() {
+  const p = camera.position;
+  camera.getWorldDirection(_dir);
+  const look = new THREE.Vector3().addVectors(p, _dir); // a point 1 unit ahead
+  const f = (n) => n.toFixed(3);
+
+  const snippet =
+`camera.position.set(${f(p.x)}, ${f(p.y)}, ${f(p.z)});
+camera.lookAt(${f(look.x)}, ${f(look.y)}, ${f(look.z)});`;
+
+  // Full structured data for the console.
+  const data = {
+    position: { x: +f(p.x), y: +f(p.y), z: +f(p.z) },
+    direction: { x: +f(_dir.x), y: +f(_dir.y), z: +f(_dir.z) },
+    lookAt: { x: +f(look.x), y: +f(look.y), z: +f(look.z) },
+    rotationEuler_deg: {
+      x: +(THREE.MathUtils.radToDeg(camera.rotation.x)).toFixed(2),
+      y: +(THREE.MathUtils.radToDeg(camera.rotation.y)).toFixed(2),
+      z: +(THREE.MathUtils.radToDeg(camera.rotation.z)).toFixed(2),
+    },
+  };
+  console.log('%c📍 position captured', 'color:#7aa2f7;font-weight:bold', data);
+  console.log(snippet);
+
+  elCap.innerHTML =
+    `<div class="title">📍 Position captured</div>` +
+    `x: ${f(p.x)}   y: ${f(p.y)}   z: ${f(p.z)}\n` +
+    `look →  ${f(_dir.x)}, ${f(_dir.y)}, ${f(_dir.z)}\n\n` +
+    snippet + `\n<span class="copied" id="cap-copied"></span>`;
+  elCap.classList.add('show');
+
+  const copEl = document.getElementById('cap-copied');
+  if (navigator.clipboard?.writeText) {
+    copEl.textContent = 'copying…';
+    navigator.clipboard.writeText(snippet).then(
+      () => { copEl.textContent = '✓ copied to clipboard'; },
+      () => { copEl.textContent = '(clipboard blocked — copy the snippet above)'; }
+    );
+  }
+
+  clearTimeout(capturePosition._t);
+  capturePosition._t = setTimeout(() => elCap.classList.remove('show'), 6000);
+}
+
+function flash(msg) {
+  elCap.innerHTML = `<div class="title">${msg}</div>`;
+  elCap.classList.add('show');
+  clearTimeout(capturePosition._t);
+  capturePosition._t = setTimeout(() => elCap.classList.remove('show'), 1800);
+}
+
+// ---------- Load the model ----------
+let modelReady = false;
+
+const draco = new DRACOLoader().setDecoderPath(CDN + 'libs/draco/');
+const ktx2 = new KTX2Loader().setTranscoderPath(CDN + 'libs/basis/').detectSupport(renderer);
+const loader = new GLTFLoader();
+loader.setDRACOLoader(draco);
+loader.setKTX2Loader(ktx2);
+loader.setMeshoptDecoder(MeshoptDecoder);
+
+loader.load(
+  MODEL_URL,
+  (gltf) => {
+    scene.add(gltf.scene);
+
+    // Frame the model: drop the camera near the centre at eye height.
+    const box = new THREE.Box3().setFromObject(gltf.scene);
+    const size = box.getSize(new THREE.Vector3());
+    const center = box.getCenter(new THREE.Vector3());
+
+    camera.far = Math.max(2000, size.length() * 4);
+    camera.updateProjectionMatrix();
+
+    baseSpeed = THREE.MathUtils.clamp(size.length() * 0.04, 1, 30);
+    camera.position.set(center.x, box.min.y + 1.6, center.z);
+    controls.object.lookAt(center.x, box.min.y + 1.6, center.z - 1);
+
+    console.log('%cModel loaded', 'color:#7fd1a0;font-weight:bold', {
+      sizeXYZ: { x: +size.x.toFixed(2), y: +size.y.toFixed(2), z: +size.z.toFixed(2) },
+      center: { x: +center.x.toFixed(2), y: +center.y.toFixed(2), z: +center.z.toFixed(2) },
+      min: { x: +box.min.x.toFixed(2), y: +box.min.y.toFixed(2), z: +box.min.z.toFixed(2) },
+      max: { x: +box.max.x.toFixed(2), y: +box.max.y.toFixed(2), z: +box.max.z.toFixed(2) },
+    });
+
+    modelReady = true;
+    elLoading.classList.add('hidden');
+    elCta.textContent = 'Click to explore';
+    elHint.textContent = 'Tip: press L any time to log your position.';
+  },
+  (ev) => {
+    if (ev.lengthComputable && ev.total) {
+      const pct = (ev.loaded / ev.total) * 100;
+      elBar.style.width = pct.toFixed(1) + '%';
+      elLoadTxt.textContent = `Loading model…  ${(ev.loaded / 1e6).toFixed(1)} / ${(ev.total / 1e6).toFixed(1)} MB`;
+    } else {
+      elLoadTxt.textContent = `Loading model…  ${(ev.loaded / 1e6).toFixed(1)} MB`;
+    }
+  },
+  (err) => {
+    console.error(err);
+    elLoadTxt.innerHTML =
+      `Failed to load <b>${MODEL_URL}</b>.<br>` +
+      `Are you serving this folder over http:// (not file://)?`;
+    elBar.parentElement.style.display = 'none';
+    elCta.textContent = 'Load failed';
+    elCta.style.background = '#5a3a3a';
+    elCta.style.color = '#ffd9d9';
+    elBlocker.style.cursor = 'default';
+    elHint.textContent = 'Reload after fixing the model URL / connection.';
+  }
+);
+
+// ---------- Main loop ----------
+const clock = new THREE.Clock();
+const forward = new THREE.Vector3();
+const right = new THREE.Vector3();
+const move = new THREE.Vector3();
+const WORLD_UP = new THREE.Vector3(0, 1, 0);
+
+let fpsAcc = 0, fpsFrames = 0, fpsShown = 0;
+
+function animate() {
+  const dt = Math.min(clock.getDelta(), 0.1); // clamp to avoid jumps after a stall
+
+  if (controls.isLocked) {
+    // Camera basis vectors.
+    camera.getWorldDirection(forward);
+    if (groundMode) {
+      forward.y = 0;
+      if (forward.lengthSq() < 1e-8) forward.set(0, 0, 0); // staring straight up/down: no walk
+      else forward.normalize();
+    }
+    // Strafe along the camera's local X axis. PointerLockControls never rolls, so this
+    // stays horizontal and is always valid — unlike cross(forward, up), which is NaN
+    // when looking straight up or down.
+    right.set(1, 0, 0).applyQuaternion(camera.quaternion);
+
+    move.set(0, 0, 0);
+    if (keys['KeyW'] || keys['ArrowUp'])    move.add(forward);
+    if (keys['KeyS'] || keys['ArrowDown'])  move.sub(forward);
+    if (keys['KeyD'] || keys['ArrowRight']) move.add(right);
+    if (keys['KeyA'] || keys['ArrowLeft'])  move.sub(right);
+    if (keys['Space']) move.add(WORLD_UP);                          // up
+    if (keys['ShiftLeft'] || keys['ShiftRight']) move.sub(WORLD_UP); // down
+
+    let speed = baseSpeed;
+    if (keys['AltLeft'] || keys['AltRight']) speed *= 0.3;          // precision
+
+    if (move.lengthSq() > 0) {
+      move.normalize().multiplyScalar(speed * dt);
+      camera.position.add(move);
+    }
+  }
+
+  // Live HUD.
+  const p = camera.position;
+  camera.getWorldDirection(forward);
+  elPos.textContent = `${p.x.toFixed(2)}, ${p.y.toFixed(2)}, ${p.z.toFixed(2)}`;
+  elDir.textContent = `${forward.x.toFixed(2)}, ${forward.y.toFixed(2)}, ${forward.z.toFixed(2)}`;
+  const altMul = (keys['AltLeft'] || keys['AltRight']) ? 0.3 : 1;
+  elSpd.textContent = `${baseSpeed.toFixed(1)} m/s` + (altMul !== 1 ? ` (×${altMul})` : '');
+
+  // FPS (averaged ~4x/sec).
+  fpsAcc += dt; fpsFrames++;
+  if (fpsAcc >= 0.25) { fpsShown = Math.round(fpsFrames / fpsAcc); fpsAcc = 0; fpsFrames = 0; }
+  elFps.textContent = `${fpsShown}`;
+
+  renderer.render(scene, camera);
+}
+renderer.setAnimationLoop(animate);
+
+// ---------- Resize ----------
+window.addEventListener('resize', () => {
+  camera.aspect = window.innerWidth / window.innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.setSize(window.innerWidth, window.innerHeight);
+});
+
+// Initial hint shown while the GLB downloads; replaced once the model is ready.
+elHint.textContent = 'Loading…';
+</script>
+</body>
+</html>

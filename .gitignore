@@ -3,3 +3,10 @@
 
 # Logs
 *.log
+
+# Local ArtLens app — separate project, has secrets in its .env. Read at bake
+# time only (see tools/bake-dossiers.mjs); never commit it to this repo.
+artlens/
+
+# Subagent-driven-development scratch (briefs, reports, diffs, ledger)
+.superpowers/

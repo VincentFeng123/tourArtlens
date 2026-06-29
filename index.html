@@ -386,16 +386,30 @@ function makeLensTexture() {
   cv.width = cv.height = s;
   const x = cv.getContext('2d'), c = s / 2;
   x.clearRect(0, 0, s, s);
-  const g = x.createRadialGradient(c, c, 4, c, c, c);
-  g.addColorStop(0, 'rgba(243,239,231,0.95)');
-  g.addColorStop(0.55, 'rgba(243,239,231,0.20)');
-  g.addColorStop(1, 'rgba(243,239,231,0)');
-  x.fillStyle = g; x.beginPath(); x.arc(c, c, c, 0, Math.PI * 2); x.fill();
-  // aperture rings
-  x.strokeStyle = 'rgba(243,239,231,0.9)'; x.lineWidth = 8;
-  x.beginPath(); x.arc(c, c, c * 0.62, 0, Math.PI * 2); x.stroke();
-  x.lineWidth = 6; x.strokeStyle = 'rgba(243,239,231,0.7)';
-  x.beginPath(); x.arc(c, c, c * 0.30, 0, Math.PI * 2); x.stroke();
+  // soft gold glow halo so it pops on any wall colour
+  const glow = x.createRadialGradient(c, c, s * 0.16, c, c, c);
+  glow.addColorStop(0, 'rgba(201,168,106,0.60)');
+  glow.addColorStop(1, 'rgba(201,168,106,0)');
+  x.fillStyle = glow; x.beginPath(); x.arc(c, c, c, 0, Math.PI * 2); x.fill();
+  // solid dark button core (reads against light AND dark backgrounds)
+  x.fillStyle = 'rgba(14,13,11,0.94)';
+  x.beginPath(); x.arc(c, c, s * 0.34, 0, Math.PI * 2); x.fill();
+  // bright gold rim
+  x.strokeStyle = '#c9a86a'; x.lineWidth = s * 0.05;
+  x.beginPath(); x.arc(c, c, s * 0.34, 0, Math.PI * 2); x.stroke();
+  // lens/aperture glyph: inner ring + centre dot + 6 blades
+  x.strokeStyle = '#ecdaad'; x.lineWidth = s * 0.022;
+  x.beginPath(); x.arc(c, c, s * 0.17, 0, Math.PI * 2); x.stroke();
+  x.fillStyle = '#ecdaad';
+  x.beginPath(); x.arc(c, c, s * 0.05, 0, Math.PI * 2); x.fill();
+  x.lineWidth = s * 0.024; x.strokeStyle = 'rgba(236,218,173,0.9)';
+  for (let i = 0; i < 6; i++) {
+    const a = i * Math.PI / 3;
+    x.beginPath();
+    x.moveTo(c + Math.cos(a) * s * 0.10, c + Math.sin(a) * s * 0.10);
+    x.lineTo(c + Math.cos(a) * s * 0.17, c + Math.sin(a) * s * 0.17);
+    x.stroke();
+  }
   const t = new THREE.CanvasTexture(cv);
   t.colorSpace = THREE.SRGBColorSpace;
   return t;
@@ -431,11 +445,11 @@ function mountArtwork(artPos, camPos, meta) {
   let disc = null;
   if (meta.id && DOSSIERS[meta.id]) {
     disc = new THREE.Mesh(
-      new THREE.CircleGeometry(0.12, 48),
+      new THREE.CircleGeometry(0.16, 48),
       new THREE.MeshBasicMaterial({ map: LENS_TEX, transparent: true, toneMapped: false,
         depthWrite: false, side: THREE.DoubleSide })
     );
-    disc.position.set(IMG_HEIGHT * 0.5, 0, 0.03);   // tentative; x refined once width is known
+    disc.position.set(IMG_HEIGHT * 0.5, 0, 0.05);   // tentative; x refined once width is known
     disc.userData.artworkId = meta.id;
     disc.visible = false;
     group.add(disc);
@@ -453,7 +467,7 @@ function mountArtwork(artPos, camPos, meta) {
       img.scale.set(w, h, 1);
       placard.position.x = w / 2 - PLACARD_W / 2;   // right-align under the painting (bottom-right)
       img.visible = true;
-      if (disc) { disc.position.x = w / 2 + 0.20; disc.visible = true; }   // just past the right edge, mid-height
+      if (disc) { disc.position.x = w / 2 + 0.14; disc.visible = true; }   // just past the right edge, mid-height
     },
     undefined,
     (e) => console.warn('Artwork texture failed:', meta.image, e)
@@ -644,8 +658,10 @@ function frame() {
 
   pulseT += dt;
   if (clickable.length) {
-    const a = 0.6 + 0.4 * (0.5 + 0.5 * Math.sin(pulseT * 3));
-    for (const d of clickable) d.material.opacity = a;
+    const b = 0.5 + 0.5 * Math.sin(pulseT * 2.4);   // 0..1 breathing
+    const op = 0.82 + 0.18 * b;                     // stays clearly visible (never fades out)
+    const sc = 1.0 + 0.08 * b;                      // gentle "breathe" to catch the eye
+    for (const d of clickable) { d.material.opacity = op; d.scale.setScalar(sc); }
   }
 
   if (ready && segs.length > 0 && !paused) {

@@ -377,6 +377,31 @@ function makePlacardTexture(title, credit) {
 // ---------- Mount a painting + placard at a stop ----------
 const texLoader = new THREE.TextureLoader();
 
+// ---------- Lens disc buttons (open the ArtLens dossier) ----------
+const clickable = [];          // disc meshes, raycast on click
+let pulseT = 0;                // drives the subtle "interactive" pulse
+
+function makeLensTexture() {
+  const s = 256, cv = document.createElement('canvas');
+  cv.width = cv.height = s;
+  const x = cv.getContext('2d'), c = s / 2;
+  x.clearRect(0, 0, s, s);
+  const g = x.createRadialGradient(c, c, 4, c, c, c);
+  g.addColorStop(0, 'rgba(243,239,231,0.95)');
+  g.addColorStop(0.55, 'rgba(243,239,231,0.20)');
+  g.addColorStop(1, 'rgba(243,239,231,0)');
+  x.fillStyle = g; x.beginPath(); x.arc(c, c, c, 0, Math.PI * 2); x.fill();
+  // aperture rings
+  x.strokeStyle = 'rgba(243,239,231,0.9)'; x.lineWidth = 8;
+  x.beginPath(); x.arc(c, c, c * 0.62, 0, Math.PI * 2); x.stroke();
+  x.lineWidth = 6; x.strokeStyle = 'rgba(243,239,231,0.7)';
+  x.beginPath(); x.arc(c, c, c * 0.30, 0, Math.PI * 2); x.stroke();
+  const t = new THREE.CanvasTexture(cv);
+  t.colorSpace = THREE.SRGBColorSpace;
+  return t;
+}
+const LENS_TEX = makeLensTexture();
+
 function mountArtwork(artPos, camPos, meta) {
   const group = new THREE.Group();
   group.position.copy(artPos);    // painting sits at the captured spot
@@ -402,6 +427,21 @@ function mountArtwork(artPos, camPos, meta) {
 
   scene.add(group);
 
+  // Lens "info" disc beside the painting — only if we have a baked dossier for it.
+  let disc = null;
+  if (meta.id && DOSSIERS[meta.id]) {
+    disc = new THREE.Mesh(
+      new THREE.CircleGeometry(0.12, 48),
+      new THREE.MeshBasicMaterial({ map: LENS_TEX, transparent: true, toneMapped: false,
+        depthWrite: false, side: THREE.DoubleSide })
+    );
+    disc.position.set(IMG_HEIGHT * 0.5, 0, 0.03);   // tentative; x refined once width is known
+    disc.userData.artworkId = meta.id;
+    disc.visible = false;
+    group.add(disc);
+    clickable.push(disc);
+  }
+
   texLoader.load(
     meta.image,
     (tex) => {
@@ -413,6 +453,7 @@ function mountArtwork(artPos, camPos, meta) {
       img.scale.set(w, h, 1);
       placard.position.x = w / 2 - PLACARD_W / 2;   // right-align under the painting (bottom-right)
       img.visible = true;
+      if (disc) { disc.position.x = w / 2 + 0.20; disc.visible = true; }   // just past the right edge, mid-height
     },
     undefined,
     (e) => console.warn('Artwork texture failed:', meta.image, e)
@@ -507,7 +548,7 @@ function setupTour(waypoints) {
   const qView = camPos.map((p, i) => quatFacing(p, camFace[i]));
 
   // Mount paintings at the captured spots, each facing its camera viewing position.
-  tour.forEach((w, i) => { if (ARTWORKS[w.id]) mountArtwork(P[i], camPos[i], ARTWORKS[w.id]); });
+  tour.forEach((w, i) => { if (ARTWORKS[w.id]) mountArtwork(P[i], camPos[i], { ...ARTWORKS[w.id], id: w.id }); });
 
   // Remember the start pose so the title can be raycast onto the wall once the model loads.
   startCamPos = camPos[0].clone();
@@ -601,6 +642,12 @@ const clock = new THREE.Clock();
 function frame() {
   const dt = Math.min(clock.getDelta(), 0.1);
 
+  pulseT += dt;
+  if (clickable.length) {
+    const a = 0.6 + 0.4 * (0.5 + 0.5 * Math.sin(pulseT * 3));
+    for (const d of clickable) d.material.opacity = a;
+  }
+
   if (ready && segs.length > 0 && !paused) {
     const reduce = reduceMQ.matches;
     const p = clamp(window.scrollY / scrollMax(), 0, 1);
@@ -636,6 +683,19 @@ function frame() {
   renderer.render(scene, camera);
 }
 renderer.setAnimationLoop(frame);
+
+// ---------- Click a lens disc to open its dossier ----------
+const _clickNDC = new THREE.Vector2();
+renderer.domElement.addEventListener('click', (e) => {
+  if (!ready || !clickable.length) return;
+  const r = renderer.domElement.getBoundingClientRect();
+  _clickNDC.x = ((e.clientX - r.left) / r.width) * 2 - 1;
+  _clickNDC.y = -((e.clientY - r.top) / r.height) * 2 + 1;
+  _ray.setFromCamera(_clickNDC, camera);
+  _ray.far = Infinity;
+  const hit = _ray.intersectObjects(clickable, false)[0];
+  if (hit) openDossier(hit.object.userData.artworkId);
+});
 
 // ---------- Resize ----------
 window.addEventListener('resize', () => {

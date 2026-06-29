@@ -45,6 +45,42 @@
   #loader .pct { font-size: 12px; letter-spacing: 0.2em; color: var(--muted); }
 
   @media (prefers-reduced-motion: reduce) { #hint .chev { animation: none; } }
+
+  /* ---- ArtLens dossier card ---- */
+  #dossier { position: fixed; inset: 0; z-index: 40; display: none; }
+  #dossier.open { display: block; }
+  #dossier .dossier-backdrop { position: absolute; inset: 0; background: rgba(6,6,8,0.55);
+    backdrop-filter: blur(2px); }
+  #dossier .dossier-card {
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%);
+    width: min(560px, 92vw); max-height: 86vh; overflow-y: auto;
+    background: rgba(16,16,18,0.82); backdrop-filter: blur(18px);
+    border: 1px solid rgba(243,239,231,0.14); border-radius: 16px;
+    color: var(--ink); padding: 26px 26px 30px; box-shadow: 0 30px 80px rgba(0,0,0,0.5);
+    font-family: -apple-system, Segoe UI, Roboto, sans-serif; line-height: 1.5; }
+  #dossier .dossier-close { position: sticky; top: -4px; float: right; margin: -8px -8px 0 0;
+    width: 34px; height: 34px; border-radius: 50%; border: 1px solid rgba(243,239,231,0.18);
+    background: rgba(0,0,0,0.35); color: var(--ink); font-size: 16px; cursor: pointer; }
+  #dossier .dossier-close:hover { background: rgba(0,0,0,0.6); }
+  #dossier h2 { font-family: Georgia, serif; font-size: 26px; margin: 0 0 4px; }
+  #dossier .d-by { color: rgba(243,239,231,0.72); font-size: 14px; margin: 0 0 2px; }
+  #dossier .d-meta { color: rgba(243,239,231,0.5); font-size: 12px; margin: 0 0 16px; }
+  #dossier .d-hook { font-family: Georgia, serif; font-style: italic; font-size: 19px;
+    color: var(--accent); margin: 14px 0; }
+  #dossier .d-sec { margin: 16px 0 0; }
+  #dossier .d-sec h3 { font-size: 12px; letter-spacing: .08em; text-transform: uppercase;
+    color: rgba(243,239,231,0.55); margin: 0 0 6px; }
+  #dossier .d-sec p { margin: 0 0 8px; }
+  #dossier .d-swatches { display: flex; flex-wrap: wrap; gap: 8px; }
+  #dossier .d-swatch { width: 30px; height: 30px; border-radius: 6px;
+    border: 1px solid rgba(255,255,255,0.15); }
+  #dossier ul.d-list { margin: 0; padding-left: 18px; }
+  #dossier ul.d-list li { margin: 0 0 5px; }
+  #dossier .d-chip { display: inline-block; margin: 0 6px 6px 0; padding: 4px 9px;
+    border-radius: 999px; background: rgba(243,239,231,0.08);
+    border: 1px solid rgba(243,239,231,0.14); font-size: 12.5px; }
+  #dossier details { margin-top: 14px; }
+  #dossier summary { cursor: pointer; font-size: 13px; color: rgba(243,239,231,0.7); }
 </style>
 </head>
 <body>
@@ -76,6 +112,14 @@
 }
 </script>
 
+<div id="dossier" aria-hidden="true">
+  <div class="dossier-backdrop"></div>
+  <article class="dossier-card" role="dialog" aria-modal="true" aria-labelledby="dossier-title">
+    <button class="dossier-close" type="button" aria-label="Close">✕</button>
+    <div class="dossier-body"></div>
+  </article>
+</div>
+
 <script type="module">
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
@@ -106,6 +150,109 @@ const ARTWORKS = {
   'artwork-8': { title: 'The Hay Wain', credit: 'John Constable · 1821', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/d/d9/John_Constable_The_Hay_Wain.jpg/1280px-John_Constable_The_Hay_Wain.jpg' },
   'artwork-9': { title: 'The Fighting Temeraire', credit: 'J.M.W. Turner · 1839', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/3/30/The_Fighting_Temeraire%2C_JMW_Turner%2C_National_Gallery.jpg/1280px-The_Fighting_Temeraire%2C_JMW_Turner%2C_National_Gallery.jpg' },
 };
+
+// ---------- ArtLens dossiers (pre-baked AI info) ----------
+const DOSSIERS_URL = 'artwork-dossiers.json';
+let DOSSIERS = {};
+let paused = false;
+const elDossier = document.getElementById('dossier');
+const elDossierBody = elDossier.querySelector('.dossier-body');
+
+async function loadDossiers() {
+  try {
+    const res = await fetch(DOSSIERS_URL);
+    if (res.ok) DOSSIERS = await res.json();
+  } catch (e) {
+    console.warn('No dossiers loaded (info buttons disabled):', e);
+    DOSSIERS = {};
+  }
+}
+
+function esc(s) {
+  return String(s == null ? '' : s).replace(/[&<>"]/g, (c) =>
+    ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+}
+
+function renderDossier(m) {
+  const parts = [];
+  const by = [m.artist, m.year].filter(Boolean).join(' · ');
+  const life = m.artist_life ? ` (${esc(m.artist_life)})` : '';
+  const metaLine = [m.medium, m.dimensions, m.location].filter(Boolean).map(esc).join('  ·  ');
+  parts.push(`<h2 id="dossier-title">${esc(m.title || 'Untitled')}</h2>`);
+  if (by) parts.push(`<p class="d-by">${esc(by)}${life}</p>`);
+  if (metaLine) parts.push(`<p class="d-meta">${metaLine}</p>`);
+  if (m.hook) parts.push(`<p class="d-hook">${esc(m.hook)}</p>`);
+  if (m.story) parts.push(`<div class="d-sec"><p>${esc(m.story)}</p></div>`);
+
+  const made = [['Brushwork', m.brushwork], ['Materials', m.materiality], ['Scale', m.scale_note]]
+    .filter(([, v]) => v);
+  if (made.length) {
+    parts.push(`<div class="d-sec"><h3>How it was made</h3>${
+      made.map(([k, v]) => `<p><strong>${k}:</strong> ${esc(v)}</p>`).join('')}</div>`);
+  }
+
+  if (Array.isArray(m.palette) && m.palette.length) {
+    const hex = Array.isArray(m.palette_hex) ? m.palette_hex : [];
+    const notes = Array.isArray(m.palette_notes) ? m.palette_notes : [];
+    const sw = m.palette.map((name, i) =>
+      `<div class="d-swatch" style="background:${esc(hex[i] || '#444')}" title="${
+        esc([name, notes[i]].filter(Boolean).join(' — '))}"></div>`).join('');
+    parts.push(`<div class="d-sec"><h3>Palette</h3><div class="d-swatches">${sw}</div></div>`);
+  }
+
+  if (Array.isArray(m.symbolism) && m.symbolism.length) {
+    const li = m.symbolism.map((s) =>
+      `<li><strong>${esc(s.detail)}</strong> — ${esc(s.meaning)}</li>`).join('');
+    parts.push(`<div class="d-sec"><h3>Symbolism</h3><ul class="d-list">${li}</ul></div>`);
+  }
+
+  if (Array.isArray(m.hidden_details) && m.hidden_details.length) {
+    const li = m.hidden_details.map((h) => `<li>${esc(h)}</li>`).join('');
+    parts.push(`<div class="d-sec"><h3>Hidden details</h3><ul class="d-list">${li}</ul></div>`);
+  }
+
+  if (Array.isArray(m.glossary) && m.glossary.length) {
+    const chips = m.glossary.map((g) =>
+      `<span class="d-chip" title="${esc(g.definition)}">${esc(g.term)}</span>`).join('');
+    parts.push(`<div class="d-sec"><h3>Glossary</h3>${chips}</div>`);
+  }
+
+  const more = [['Why it was made', m.why_made], ['Legacy', m.legacy],
+    ['Process', m.process], ['Debates', m.debates]].filter(([, v]) => v);
+  if (more.length) {
+    parts.push(`<details><summary>More</summary>${
+      more.map(([k, v]) => `<div class="d-sec"><h3>${k}</h3><p>${esc(v)}</p></div>`).join('')}</details>`);
+  }
+
+  if (Array.isArray(m.similar_works) && m.similar_works.length) {
+    const li = m.similar_works.map((s) =>
+      `<li>${esc(s.title)}${s.artist ? ' — ' + esc(s.artist) : ''}</li>`).join('');
+    parts.push(`<div class="d-sec"><h3>See also</h3><ul class="d-list">${li}</ul></div>`);
+  }
+  return parts.join('');
+}
+
+function openDossier(id) {
+  const m = DOSSIERS[id];
+  if (!m) return;
+  elDossierBody.innerHTML = renderDossier(m);
+  elDossier.classList.add('open');
+  elDossier.setAttribute('aria-hidden', 'false');
+  elDossier.querySelector('.dossier-card').scrollTop = 0;
+  paused = true;
+  document.body.style.overflow = 'hidden';   // lock the scroll-driven tour
+}
+
+function closeDossier() {
+  elDossier.classList.remove('open');
+  elDossier.setAttribute('aria-hidden', 'true');
+  paused = false;
+  document.body.style.overflow = '';
+}
+
+elDossier.querySelector('.dossier-close').addEventListener('click', closeDossier);
+elDossier.querySelector('.dossier-backdrop').addEventListener('click', closeDossier);
+window.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeDossier(); });
 
 /* ---- Tuning knobs ---- */
 const DWELL = 1.0;          // hold facing each artwork
@@ -411,7 +558,7 @@ loader.setMeshoptDecoder(MeshoptDecoder);
 
 (async function init() {
   try {
-    const waypoints = await loadWaypoints();
+    const [waypoints] = await Promise.all([loadWaypoints(), loadDossiers()]);
     if (!waypoints.length) throw new Error('no waypoints found');
     setupTour(waypoints);
 
@@ -454,7 +601,7 @@ const clock = new THREE.Clock();
 function frame() {
   const dt = Math.min(clock.getDelta(), 0.1);
 
-  if (ready && segs.length > 0) {
+  if (ready && segs.length > 0 && !paused) {
     const reduce = reduceMQ.matches;
     const p = clamp(window.scrollY / scrollMax(), 0, 1);
     const gTarget = p * cumTotal;

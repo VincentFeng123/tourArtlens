@@ -1,0 +1,1074 @@
+{
+  "artwork-1": {
+    "recognized": true,
+    "confidence": 1,
+    "title": "Water Lilies",
+    "artist": "Claude Monet",
+    "artist_life": "1840–1926",
+    "year": "1906",
+    "medium": "Oil on canvas",
+    "dimensions": "89.9 × 94.1 cm",
+    "location": "Art Institute of Chicago",
+    "provenance": "It was part of the famed Ryerson collection before being bequeathed to the Art Institute of Chicago in 1933.",
+    "hook": "There is no sky, no shore, no ground—only water, pulling you in.",
+    "story": "This isn't a picture of a pond; it's an experience of looking at one. For the last 30 years of his life, Monet painted the water garden he built at his home in Giverny almost exclusively. He was trying to capture something impossible: the solid form of a lily pad, the transparent depth of the water, and the reflected image of the sky, all on one flat surface. This painting is a meditation on light, time, and the act of seeing itself.",
+    "scene_description": "You are floating, weightless, in the middle of a vast pond on a calm, bright day. The surface shimmers around you, a mirror for a sky you cannot see. Clusters of lily pads drift by, their waxy green surfaces dotted with blossoms of pink and white that have just opened to the sun.",
+    "brushwork": "The brushwork is a flurry of short, layered strokes, especially in the lily pads, creating a textured, almost sculptural surface. In the water, the paint is applied in broader, smoother swathes that capture the deep, shifting reflections.",
+    "materiality": "Monet layered commercial pigments wet-on-wet, allowing the colours to mix directly on the canvas. This creates a sense of immediacy and vibrant energy, as if the light is still changing before your eyes.",
+    "scale_note": "Almost a perfect square, it's about the size of a large armchair, big enough to fill your field of vision and pull you into its world.",
+    "palette": [
+      "cerulean blue",
+      "deep violet",
+      "moss green",
+      "pale rose",
+      "creamy white"
+    ],
+    "palette_notes": [
+      "The foundation of the water, reflecting a clear sky you never see.",
+      "Shadows on the water's surface, suggesting depth and the passing of clouds.",
+      "The solid, earthy anchor of the lily pads in a world of reflection.",
+      "The delicate, fleeting life of the blossoms, drawing your eye.",
+      "Highlights on the flowers and water, capturing the glint of pure sunlight."
+    ],
+    "palette_hex": [
+      "#2b74cc",
+      "#54328c",
+      "#558550",
+      "#e5acba",
+      "#ebebf0"
+    ],
+    "symbolism": [
+      {
+        "detail": "The water's surface",
+        "meaning": "It's a canvas within the canvas, reflecting the unseen world (sky, clouds, trees) while also being a transparent window to the world below. It collapses space into a single, shimmering plane.",
+        "box": {
+          "x": 0.1,
+          "y": 0.1,
+          "w": 0.8,
+          "h": 0.6
+        }
+      },
+      {
+        "detail": "The lack of a horizon line",
+        "meaning": "Monet deliberately removed any reference to land or sky, creating an immersive, abstract space that feels infinite and meditative. It's not a landscape, it's an environment.",
+        "box": {
+          "x": 0,
+          "y": 0,
+          "w": 1,
+          "h": 1
+        }
+      }
+    ],
+    "hidden_details": [
+      "The reflections in the water aren't random; they are carefully observed depictions of the sky and the weeping willows that lined his pond, even though those trees are outside the frame.",
+      "Up close, the painting dissolves into a chaos of coloured marks. The image only coheres when you step back, forcing you to actively participate in the act of seeing."
+    ],
+    "process": "Monet would work on a dozen canvases at a time, moving to a new one every few minutes to chase the changing light across the day. This painting is not a single moment, but a composite of many.",
+    "why_made": "Monet created this for himself, as part of a deeply personal, obsessive exploration of light and perception in the private world he had built at his Giverny home.",
+    "legacy": "These late works, with their all-over composition and focus on the painted surface, were a revelation for Abstract Expressionists like Jackson Pollock and Mark Rothko, who saw Monet as a bridge to pure abstraction.",
+    "debates": "Scholars debate whether these late works should be seen as the final triumph of Impressionism or as the first steps toward 20th-century abstraction.",
+    "style": "Impressionism",
+    "mood": "Meditative and serene, yet visually dynamic",
+    "similar_works": [
+      {
+        "title": "The Japanese Footbridge",
+        "artist": "Claude Monet"
+      },
+      {
+        "title": "Reflections of Clouds on the Water-Lily Pond",
+        "artist": "Claude Monet"
+      },
+      {
+        "title": "No. 14, 1960",
+        "artist": "Mark Rothko"
+      },
+      {
+        "title": "Summertime: Number 9A",
+        "artist": "Jackson Pollock"
+      }
+    ],
+    "glossary": [
+      {
+        "term": "wet-on-wet",
+        "definition": "Applying fresh paint on top of a still-wet layer, allowing the colours to blend directly on the canvas."
+      },
+      {
+        "term": "all-over composition",
+        "definition": "A style of painting where the entire surface of the canvas is treated with equal importance, without a central focus."
+      }
+    ],
+    "artwork_box": {
+      "x": 0,
+      "y": 0,
+      "w": 1,
+      "h": 1
+    },
+    "demo": false,
+    "lang": "en",
+    "level": "medium"
+  },
+  "artwork-2": {
+    "recognized": true,
+    "confidence": 1,
+    "title": "The Starry Night",
+    "artist": "Vincent van Gogh",
+    "artist_life": "1853–1890",
+    "year": "1889",
+    "medium": "oil on canvas",
+    "dimensions": "73.7 × 92.1 cm",
+    "location": "The Museum of Modern Art, New York",
+    "provenance": "After the artist's death, the painting passed to his sister-in-law, who sold it in 1900; it was eventually acquired by MoMA in 1941.",
+    "hook": "This is the view from his asylum window, but the sky is entirely from his imagination.",
+    "story": "This is the world as seen from the artist's barred room at the Saint-Paul-de-Mausole asylum, painted just before sunrise. The tranquil village is a composite of memory and imagination, dwarfed by a sky boiling with cosmic energy. It’s a painting about the terrifying, ecstatic power of the universe, and the quiet human world that sleeps beneath it.",
+    "scene_description": "You are standing on a hill in the cool, pre-dawn air, a breeze swirling around you. Below, a small town lies sleeping, its windows dark, but overhead the sky is a roaring river of light. The moon and stars pulse with an impossible energy, their light churning the deep blue into whirlpools of white and yellow.",
+    "brushwork": "The paint is so thick it’s practically sculpture; you can trace the frantic, rhythmic motion of his hand as he dragged his brush through the wet pigment. The sky is a storm of short, powerful strokes, while the cypress tree seems to writhe upwards, painted with twisting, vertical marks.",
+    "materiality": "He squeezed tubes of rich cobalt blue and vibrant chrome yellow directly onto the canvas, creating a raw, immediate texture that catches the light. The coarse weave of the canvas is completely buried under the sheer weight of the paint.",
+    "scale_note": "It's more intimate than you might think, about the size of a large poster you'd hang on your wall.",
+    "palette": [
+      "deep cobalt blue",
+      "luminous chrome yellow",
+      "dark viridian",
+      "pale cerulean",
+      "earthy brown"
+    ],
+    "palette_notes": [
+      "The color of the infinite, overwhelming the entire scene with its emotional depth.",
+      "These points of light feel explosive, a stark, hopeful contrast to the dark sky.",
+      "The color of the cypress tree, a living flame reaching from the earth to the heavens.",
+      "This lighter blue gives the sky its sense of churning, unstoppable movement.",
+      "Grounding the celestial chaos with the touch of the human, earthly world below."
+    ],
+    "palette_hex": [
+      "#1a3584",
+      "#e6c84a",
+      "#1f553f",
+      "#87bde0",
+      "#6b4a32"
+    ],
+    "symbolism": [
+      {
+        "detail": "The Cypress Tree",
+        "meaning": "Traditionally a symbol of death and mourning, for Van Gogh it was a living obelisk, a bridge connecting the earth to the heavens and a symbol of his own spiritual striving.",
+        "box": {
+          "x": 0.06,
+          "y": 0.16,
+          "w": 0.23,
+          "h": 0.84
+        }
+      },
+      {
+        "detail": "The Village Steeple",
+        "meaning": "A symbol of community and faith, it is notably a Dutch-style steeple, a memory of his homeland. It is dwarfed by the cypress and the sky, suggesting the smallness of organized religion against the power of nature.",
+        "box": {
+          "x": 0.45,
+          "y": 0.6,
+          "w": 0.08,
+          "h": 0.25
+        }
+      },
+      {
+        "detail": "The Eleven Stars",
+        "meaning": "While depicting the constellation Aries, some believe the number of stars is a conscious reference to the biblical story of Joseph, who dreamed that eleven stars bowed down to him.",
+        "box": {
+          "x": 0.02,
+          "y": 0.02,
+          "w": 0.75,
+          "h": 0.4
+        }
+      },
+      {
+        "detail": "The Swirling Sky",
+        "meaning": "This is the emotional core of the painting, a direct expression of Van Gogh's turbulent inner world. It transforms the night sky into a vision of cosmic chaos and divine energy.",
+        "box": {
+          "x": 0.25,
+          "y": 0.1,
+          "w": 0.5,
+          "h": 0.4
+        }
+      }
+    ],
+    "hidden_details": [
+      "The village is largely invented. The church steeple is a memory of his Dutch homeland, not the French town he was actually looking at.",
+      "Despite being a night scene, he painted it from memory during the day in his small ground-floor studio, not directly in front of the window.",
+      "The brightest 'star' just to the right of the cypress tree is actually the planet Venus, which was shining brightly in the pre-dawn sky that spring."
+    ],
+    "process": "He worked at an incredible speed, often completing a painting in a single session. The thick paint had little time to dry, allowing him to blend colors directly on the canvas, creating a sense of raw, urgent energy.",
+    "why_made": "This was a personal exploration of his spiritual and emotional state, an attempt to paint not just what he saw, but the overwhelming feelings the night sky provoked in him after a period of intense mental crisis.",
+    "legacy": "It has become one of the most recognized artworks in the world, a defining image of artistic genius and emotional expression. Its story is famously immortalized in Don McLean's 1971 song 'Vincent (Starry, Starry Night)'.",
+    "debates": "Scholars debate whether the great swirling nebula is a purely emotional invention, a depiction of the local 'mistral' wind, or if Van Gogh was inspired by astronomical drawings of spiral galaxies he had recently seen.",
+    "style": "Post-Impressionism",
+    "mood": "Turbulent and ecstatic, a vision of nature's overwhelming power and spiritual yearning.",
+    "similar_works": [
+      {
+        "title": "Wheatfield with Crows",
+        "artist": "Vincent van Gogh"
+      },
+      {
+        "title": "The Scream",
+        "artist": "Edvard Munch"
+      },
+      {
+        "title": "Café Terrace at Night",
+        "artist": "Vincent van Gogh"
+      },
+      {
+        "title": "The Sower",
+        "artist": "Vincent van Gogh"
+      }
+    ],
+    "glossary": [
+      {
+        "term": "impasto",
+        "definition": "A technique where paint is laid on so thickly that it stands out from the surface, showing the brush or knife strokes."
+      },
+      {
+        "term": "Post-Impressionism",
+        "definition": "An art movement where artists focused more on emotional expression and symbolic meaning rather than just depicting light and color."
+      }
+    ],
+    "artwork_box": {
+      "x": 0.008,
+      "y": 0.006,
+      "w": 0.984,
+      "h": 0.988
+    },
+    "demo": false,
+    "lang": "en",
+    "level": "medium"
+  },
+  "artwork-3": {
+    "recognized": true,
+    "confidence": 0.99,
+    "title": "Under the Wave off Kanagawa (The Great Wave)",
+    "artist": "Katsushika Hokusai",
+    "artist_life": "1760–1849",
+    "year": "c. 1831",
+    "medium": "Polychrome woodblock print; ink and color on paper",
+    "dimensions": "25.7 × 37.8 cm",
+    "location": "Metropolitan Museum of Art, New York (and other collections)",
+    "provenance": "Originally published as part of a commercial series for a popular audience in Japan.",
+    "hook": "That tiny mountain in the distance is Mount Fuji, the most sacred place in Japan, and it’s about to be eaten by the sea.",
+    "story": "A colossal wave rears up like a monster, its foamy claws reaching for three vulnerable fishing boats. Inside, the fishermen can only huddle and bow, their bodies echoing the curve of the waves, utterly powerless. Created when Hokusai was over 70, this image freezes the terrifying, beautiful moment when human life is at the mercy of nature's immense and indifferent power.",
+    "scene_description": "You are in a small wooden boat, tossed on a churning sea. A wall of deep blue water rises impossibly high before you, its crest shattering into a thousand white talons against a pale yellow sky. Through a gap in the waves, you glimpse the serene, snow-capped peak of a distant mountain, a silent witness to your struggle for survival.",
+    "brushwork": "This isn't a painting; it's a print, and the technique is all about the line. Each shape is defined by a sharp, deliberate contour carved from a block of wood, giving the water a graphic, stylized power that feels startlingly modern.",
+    "materiality": "That brilliant, deep blue was a brand-new pigment in Japan, imported from Europe. Called Prussian blue, it was more vibrant and permanent than the traditional indigo, allowing Hokusai to give the sea a depth and intensity never before seen in Japanese prints.",
+    "scale_note": "It's smaller than you'd think — about the size of a sheet of legal paper, making its immense power feel even more concentrated.",
+    "palette": [
+      "Prussian blue",
+      "ivory",
+      "white",
+      "pale grey",
+      "sand"
+    ],
+    "palette_notes": [
+      "The new, imported European color that defines the entire image.",
+      "The ominous, stormy sky, providing a quiet backdrop to the chaos.",
+      "The un-inked paper itself, used for the spray, foam, and Fuji's snowcap.",
+      "The distant, calmer sea and the base of the mountain.",
+      "The fragile wooden boats, the only note of earthy warmth in the scene."
+    ],
+    "palette_hex": [
+      "#234a92",
+      "#efe9d8",
+      "#ebebf0",
+      "#bbbbc0",
+      "#d9c39a"
+    ],
+    "symbolism": [
+      {
+        "detail": "The Great Wave",
+        "meaning": "The overwhelming, uncontrollable power of nature. Its claw-like form suggests a monster, a divine force indifferent to human fate.",
+        "box": {
+          "x": 0.02,
+          "y": 0.06,
+          "w": 0.7,
+          "h": 0.68
+        }
+      },
+      {
+        "detail": "Mount Fuji",
+        "meaning": "The symbol of Japan itself—sacred, eternal, and serene. It is the calm, immovable center in a world of chaos, a point of spiritual permanence.",
+        "box": {
+          "x": 0.65,
+          "y": 0.45,
+          "w": 0.11,
+          "h": 0.11
+        }
+      },
+      {
+        "detail": "The Fishermen",
+        "meaning": "Humanity, small and fragile, caught in the struggle against forces far beyond their control. They don't fight; they endure.",
+        "box": {
+          "x": 0.08,
+          "y": 0.5,
+          "w": 0.85,
+          "h": 0.4
+        }
+      }
+    ],
+    "hidden_details": [
+      "The spray from the breaking wave looks like falling snow, echoing the snow on Mount Fuji.",
+      "The curve of the smaller wave in the foreground perfectly mirrors the slope of Mount Fuji in the background.",
+      "Hokusai’s signature is tucked into the box in the upper left corner, identifying him and the series, 'Thirty-six Views of Mount Fuji'."
+    ],
+    "process": "This is a multi-color woodblock print. A master carver would create a separate cherry wood block for each color, based on Hokusai's drawing. The blocks were then inked and pressed onto paper in succession to build the final image.",
+    "why_made": "This was a commercial print, made for a mass audience. It was part of a series on Mount Fuji, tapping into a national obsession and a boom in domestic tourism. It was the 19th-century equivalent of a brilliant, artistic postcard.",
+    "legacy": "This single image introduced Japanese aesthetics to the West, sparking the 'Japonisme' movement. It profoundly influenced Impressionist and Post-Impressionist artists like Monet, Degas, and Van Gogh, and inspired Claude Debussy's orchestral work, 'La Mer'.",
+    "debates": "Art historians debate whether the wave is a tsunami or a large rogue wave, and whether the fishermen are heading out with empty boats or returning with a catch from the rich fishing grounds off Kanagawa.",
+    "style": "Ukiyo-e",
+    "mood": "Awe-inspiring and terrifying",
+    "similar_works": [
+      {
+        "title": "Fine Wind, Clear Morning",
+        "artist": "Katsushika Hokusai"
+      },
+      {
+        "title": "Sudden Shower over Shin-Ōhashi Bridge and Atake",
+        "artist": "Utagawa Hiroshige"
+      },
+      {
+        "title": "The Sea of Ice",
+        "artist": "Caspar David Friedrich"
+      },
+      {
+        "title": "Snow Storm: Steam-Boat off a Harbour's Mouth",
+        "artist": "J. M. W. Turner"
+      }
+    ],
+    "glossary": [
+      {
+        "term": "Ukiyo-e",
+        "definition": "'Pictures of the floating world,' a genre of Japanese art from the 17th-19th centuries depicting scenes from everyday life and nature."
+      },
+      {
+        "term": "Woodblock print",
+        "definition": "An image made by carving a design into a block of wood, inking it, and pressing it onto paper to make a print."
+      },
+      {
+        "term": "Prussian blue",
+        "definition": "A synthetic blue pigment from Europe that was brighter and more fade-resistant than traditional Japanese blues."
+      }
+    ],
+    "artwork_box": {
+      "x": 0,
+      "y": 0,
+      "w": 1,
+      "h": 1
+    },
+    "demo": false,
+    "lang": "en",
+    "level": "medium"
+  },
+  "artwork-4": {
+    "recognized": true,
+    "confidence": 1,
+    "title": "Wheat Field with Cypresses",
+    "artist": "Vincent van Gogh",
+    "artist_life": "1853–1890",
+    "year": "1889",
+    "medium": "oil on canvas",
+    "dimensions": "73 x 92.1 cm",
+    "location": "The Metropolitan Museum of Art, New York",
+    "provenance": "After the artist's death, it passed through his family and several private collections before being acquired for the Met in 1993.",
+    "hook": "He painted this ecstatic view of nature from the barred window of his asylum room.",
+    "story": "This isn't just a landscape; it's a vision. Painted after a severe mental breakdown, from inside the Saint-Rémy asylum, Van Gogh saw the natural world outside his window as a place of immense, divine energy. The cypress tree, a traditional symbol of death, becomes a living flame reaching for heaven. He transforms his confinement into a spiritual epic, finding a power in nature that both mirrors and soothes his own turbulent soul.",
+    "scene_description": "The air is thick with the heat of a Provençal summer, smelling of dry grass and pine. A hot wind rushes through the golden wheat, making it hiss and sway, and you can feel its force bending the olive trees and the colossal cypress. Above, the sky isn't static; it's a living, breathing thing, with clouds churning like waves in a celestial ocean.",
+    "brushwork": "The paint is a physical landscape in itself, laid on so thickly you can trace the path of his brush. Short, rhythmic dashes for the wheat, long, twisting strokes for the cypress, and rolling, sculptural swirls for the clouds show a hand moving with frantic, desperate energy.",
+    "materiality": "He worked on an absorbent canvas ground which likely soaked up some of the oil, making the thick paint dry faster and retain its sculptural shape. The sheer volume of paint, sometimes squeezed directly from the tube, creates a low-relief surface you feel as much as you see.",
+    "scale_note": "It's about the width of a doorway, large enough to feel like you could step right into that windy field.",
+    "palette": [
+      "golden yellow",
+      "deep cypress green",
+      "cloud white",
+      "cerulean blue",
+      "mint green"
+    ],
+    "palette_notes": [
+      "The wheat field, so thick with paint it feels like the sun itself has been baked onto the canvas.",
+      "The tree is a dark, almost black-green flame, an anchor connecting the earth and the turbulent sky.",
+      "Thick, sculpted white that gives the clouds immense volume and movement.",
+      "The cool note of the distant mountains, a respite from the summer heat.",
+      "The strange, almost supernatural color of the sky, separating the clouds from the land."
+    ],
+    "palette_hex": [
+      "#ddbc41",
+      "#2c643c",
+      "#ebebf0",
+      "#2b74cc",
+      "#6fb88b"
+    ],
+    "symbolism": [
+      {
+        "detail": "Cypress Tree",
+        "meaning": "Traditionally a symbol of graveyards and mourning, Van Gogh saw it as a living link between the earth and the heavens—a 'dark splash in a sun-drenched landscape' full of life and aspiration.",
+        "box": {
+          "x": 0.72,
+          "y": 0.08,
+          "w": 0.18,
+          "h": 0.7
+        }
+      },
+      {
+        "detail": "Golden Wheat",
+        "meaning": "For Van Gogh, the wheat field represented the endless cycle of nature and the life-giving work of humanity. It is a symbol of sustenance, struggle, and the overwhelming power of life itself.",
+        "box": {
+          "x": 0,
+          "y": 0.55,
+          "w": 1,
+          "h": 0.45
+        }
+      },
+      {
+        "detail": "Swirling Sky",
+        "meaning": "The churning, energetic sky reflects not just the famous mistral wind of Provence, but the immense, divine forces of nature and the artist's own powerful, swirling emotions.",
+        "box": {
+          "x": 0,
+          "y": 0,
+          "w": 1,
+          "h": 0.5
+        }
+      }
+    ],
+    "hidden_details": [
+      "The tiny dashes of red poppies in the very foreground, almost lost in the green, adding a touch of fragile life.",
+      "The way the brushstrokes in the wheat all lean in one direction, making you feel the invisible force of the wind.",
+      "The subtle lavender tones in the distant mountains, a painter's trick to create a sense of deep space and atmosphere."
+    ],
+    "process": "Van Gogh worked at an astonishing pace, often applying paint directly from the tube with no preparatory drawing, capturing the feeling of the moment in a single, frenzied session.",
+    "why_made": "He painted this for himself, as part of an obsessive series to capture what he called the 'essence of Provence,' finding spiritual solace and raw power in the landscape outside his window.",
+    "legacy": "This painting's raw emotional power and use of color to express an inner state, rather than outer reality, became a cornerstone of Expressionism and changed the course of modern art.",
+    "debates": "Scholars still debate whether the turbulent style is a direct, uncontrolled symptom of his mental illness, or a conscious, masterful artistic choice to convey the sublime power of nature.",
+    "style": "Post-Impressionism",
+    "mood": "Ecstatic, turbulent, and spiritual",
+    "similar_works": [
+      {
+        "title": "The Starry Night",
+        "artist": "Vincent van Gogh"
+      },
+      {
+        "title": "Olive Trees with the Alpilles in the Background",
+        "artist": "Vincent van Gogh"
+      },
+      {
+        "title": "The Scream",
+        "artist": "Edvard Munch"
+      }
+    ],
+    "glossary": [
+      {
+        "term": "impasto",
+        "definition": "A technique where paint is laid on so thickly that it stands out from the surface, showing the brush or knife marks."
+      },
+      {
+        "term": "Post-Impressionism",
+        "definition": "An art movement that followed Impressionism, focusing more on emotional expression and symbolic content rather than just visual impressions."
+      }
+    ],
+    "artwork_box": {
+      "x": 0,
+      "y": 0,
+      "w": 1,
+      "h": 1
+    },
+    "demo": false,
+    "lang": "en",
+    "level": "medium"
+  },
+  "artwork-5": {
+    "recognized": true,
+    "confidence": 1,
+    "title": "The Ninth Wave",
+    "artist": "Ivan Aivazovsky",
+    "artist_life": "1817–1900",
+    "year": "1850",
+    "medium": "oil on canvas",
+    "dimensions": "221 × 332 cm",
+    "location": "State Russian Museum, Saint Petersburg",
+    "provenance": "Tsar Nicholas I bought it for the Hermitage, making it an instant icon of Russian art.",
+    "hook": "This isn't a painting about drowning. It's about the morning after.",
+    "story": "A handful of survivors cling to the broken mast of their ship after a brutal nighttime storm. The sun is rising, bathing the scene in an almost divine light, but the sea is still a monster. The title refers to an old sailor's belief that the ninth wave is always the largest and most destructive — and these people have just survived it.",
+    "scene_description": "The air is thick with salt spray, and the roar of the ocean is deafening. You're floating in the cold, dark water, looking up at a group of survivors clinging desperately to the splintered mast. A colossal, translucent green wave is about to crash down, but beyond it, the sun breaks through the storm clouds, flooding the sky with an impossibly warm, hopeful light.",
+    "brushwork": "Aivazovsky was a master of the glaze, layering thin, transparent coats of paint to create that incredible sense of light passing through water. The foam on the waves, by contrast, is dashed on with thicker, more opaque paint, giving it a physical, churning texture.",
+    "materiality": "He was famous for his memory, often painting these complex scenes in his studio from imagination. He used luminous pigments and thin glazes to capture the almost supernatural quality of light on water, making the sea itself the main character.",
+    "scale_note": "This canvas is enormous — wider than a king-size bed is long. It's meant to swallow you whole.",
+    "palette": [
+      "golden yellow",
+      "deep sea green",
+      "rose madder",
+      "dark indigo",
+      "white foam"
+    ],
+    "palette_notes": [
+      "The light of hope, or a false dawn? It's the central question.",
+      "The wave is so translucent you can see the light shining through it.",
+      "The colour of the storm clouds, a warm tone that paradoxically suggests both sunset and sunrise.",
+      "The deep, cold, unknown depths of the sea.",
+      "The physical evidence of the ocean's power, whipped into a frenzy."
+    ],
+    "palette_hex": [
+      "#ddbc41",
+      "#2c643c",
+      "#d86a86",
+      "#292164",
+      "#ebebf0"
+    ],
+    "symbolism": [
+      {
+        "detail": "Survivors on a cross-shaped mast",
+        "meaning": "The broken mast forms a cross, a powerful symbol of faith and the hope for salvation against the overwhelming, godless power of nature.",
+        "box": {
+          "x": 0.35,
+          "y": 0.75,
+          "w": 0.3,
+          "h": 0.25
+        }
+      },
+      {
+        "detail": "The rising sun",
+        "meaning": "Breaking through the storm clouds, the sun represents hope, divine intervention, and the promise of a new day after surviving the darkness.",
+        "box": {
+          "x": 0.5,
+          "y": 0.1,
+          "w": 0.4,
+          "h": 0.4
+        }
+      },
+      {
+        "detail": "The great translucent wave",
+        "meaning": "Sailors believed the ninth wave was the last and deadliest in a series. This wave is the final test of the survivors' endurance and will to live.",
+        "box": {
+          "x": 0.1,
+          "y": 0.4,
+          "w": 0.5,
+          "h": 0.4
+        }
+      }
+    ],
+    "hidden_details": [
+      "One survivor waves a red cloth, a desperate, tiny signal of human defiance against the immense scale of the sea.",
+      "The figures aren't just generic sailors; they represent different peoples of the Caucasus, a subtle nod to the diversity of the Russian Empire."
+    ],
+    "process": "Aivazovsky famously painted from memory, believing that working directly from nature could never capture the true spirit and power of the elements. He'd absorb a scene and then recreate its emotional essence in his studio.",
+    "why_made": "This wasn't a commission, but a work from the heart of an artist obsessed with the sea. Its immediate purchase by the Tsar, however, cemented Aivazovsky's status as the Russian Empire's foremost marine painter.",
+    "legacy": "It's one of the most famous paintings in Russia, reproduced everywhere from chocolate boxes to stamps. It defined the Romantic seascape and influenced countless maritime painters who followed.",
+    "debates": "Is the light a symbol of genuine hope and salvation, or is it a cruel, indifferent dawn that will only illuminate the survivors' final moments before the next wave hits? The painting's power lies in this ambiguity.",
+    "style": "Romanticism",
+    "mood": "Terrifying and sublime, caught between despair and hope",
+    "similar_works": [
+      {
+        "title": "The Raft of the Medusa",
+        "artist": "Théodore Géricault"
+      },
+      {
+        "title": "The Slave Ship",
+        "artist": "J. M. W. Turner"
+      },
+      {
+        "title": "Wanderer above the Sea of Fog",
+        "artist": "Caspar David Friedrich"
+      }
+    ],
+    "glossary": [
+      {
+        "term": "glaze",
+        "definition": "A thin, transparent layer of paint used to build up luminous, deep colour."
+      },
+      {
+        "term": "sublime",
+        "definition": "An artistic effect that inspires a feeling of awe, terror, and wonder, especially when confronting the power of nature."
+      },
+      {
+        "term": "Romanticism",
+        "definition": "An art movement that emphasized intense emotion, individualism, and the awe-inspiring power of nature."
+      }
+    ],
+    "artwork_box": {
+      "x": 0,
+      "y": 0,
+      "w": 1,
+      "h": 1
+    },
+    "demo": false,
+    "lang": "en",
+    "level": "medium"
+  },
+  "artwork-6": {
+    "recognized": true,
+    "confidence": 1,
+    "title": "Impression, Sunrise",
+    "artist": "Claude Monet",
+    "artist_life": "1840–1926",
+    "year": "1872",
+    "medium": "oil on canvas",
+    "dimensions": "48 × 63 cm",
+    "location": "Musée Marmottan Monet, Paris",
+    "provenance": "Its title, used mockingly by a critic, accidentally gave the entire Impressionist movement its name.",
+    "hook": "This is the painting that launched a revolution, not with a bang, but with a foggy sunrise.",
+    "story": "This is the port of Le Havre, France, at 7:35 in the morning. Monet isn't painting boats or a harbor; he's painting the feeling of cold, damp air and the way the light of a new sun dissolves the solid world into hazy shapes. It's an honest, fleeting glimpse of modern life, considered so raw and unfinished at the time that it was treated as a joke.",
+    "scene_description": "You are on the water, the air thick with cool, damp fog that mutes every sound. The sun is a weak orange disc trying to burn through the haze, its light shimmering in a broken path on the choppy surface. In the distance, the ghostly silhouettes of larger ships and dockside cranes loom, their forms almost dissolving into the grey-blue morning.",
+    "brushwork": "The brushstrokes are fast, loose, and completely visible, more like a rapid sketch than a 'finished' painting. Monet wasn't trying to render a perfect boat; he was trying to capture the *impression* of a boat on shimmering water, and he did it with just a few confident dabs of paint.",
+    "materiality": "Monet painted this directly onto a canvas with a minimal ground layer, allowing the texture of the fabric to become part of the work. He used newly available synthetic pigments, which came in tubes and allowed him to work quickly outdoors to capture the changing light.",
+    "scale_note": "It's surprisingly modest in person, about the size of a small suitcase. Its impact comes from its radical vision, not its size.",
+    "palette": [
+      "misty blue-grey",
+      "vermilion orange",
+      "deep teal",
+      "pale rose"
+    ],
+    "palette_notes": [
+      "The dominant color of the fog and water, unifying the entire scene in a single atmospheric mood.",
+      "The sun and its reflection. It's the only point of intense, warm color, and your eye goes straight to it.",
+      "Used for the small boats in the foreground, anchoring them as the darkest, most solid forms in the hazy scene.",
+      "The first light of dawn breaking through the mist at the very top of the sky."
+    ],
+    "palette_hex": [
+      "#707b99",
+      "#e26230",
+      "#165555",
+      "#e5acba"
+    ],
+    "symbolism": [
+      {
+        "detail": "The orange sun",
+        "meaning": "This sun is a trick on the eye. It has the same brightness (luminance) as the grey sky around it. If you saw the painting in black and white, the sun would almost disappear. Monet understood that color alone could make an object feel brilliant.",
+        "box": {
+          "x": 0.705,
+          "y": 0.305,
+          "w": 0.07,
+          "h": 0.1
+        }
+      },
+      {
+        "detail": "The central rowboat",
+        "meaning": "As the darkest element, this boat provides a focal point and a sense of human scale against the industrial background. It roots this fleeting moment in the reality of modern, working life.",
+        "box": {
+          "x": 0.45,
+          "y": 0.65,
+          "w": 0.15,
+          "h": 0.1
+        }
+      },
+      {
+        "detail": "The background ships and cranes",
+        "meaning": "Barely sketched in, they represent the industrial reality of the modern port. Monet isn't painting a timeless, classical landscape; he's finding a new kind of beauty in the present moment, fog and all.",
+        "box": {
+          "x": 0.1,
+          "y": 0.2,
+          "w": 0.3,
+          "h": 0.4
+        }
+      }
+    ],
+    "hidden_details": [
+      "The signature and date, 'Claude Monet 72', are painted in a dark blue that almost blends into the water in the lower-left corner.",
+      "Look closely at the sun's reflection: it's made of distinct, horizontal dabs of orange paint, not a smooth shimmer. You can feel the movement of the water.",
+      "The two small boats are moving in opposite directions, a subtle detail that adds to the sense of a captured, living moment."
+    ],
+    "process": "Monet painted this in a single session, a practice known as 'au premier coup' (at the first stroke), likely from his hotel window in a matter of hours, in order to capture the fleeting effects of the sunrise.",
+    "why_made": "This wasn't a commission. It was painted for a new kind of exhibition, one organized by the artists themselves to show work the official, state-sponsored Salon had rejected.",
+    "legacy": "When it was first exhibited in 1874, the critic Louis Leroy seized on the title to mock the show, calling it the 'Exhibition of the Impressionists.' The name, meant as an insult, stuck and defined a revolutionary art movement.",
+    "debates": "Using topographical maps and astronomical data, scholars have pinpointed the exact date and time Monet painted this: November 13, 1872, at 7:35 AM, from his hotel room window.",
+    "style": "Impressionism",
+    "mood": "Misty, fleeting, and contemplative",
+    "similar_works": [
+      {
+        "title": "The Fighting Temeraire",
+        "artist": "J.M.W. Turner"
+      },
+      {
+        "title": "Nocturne in Black and Gold: The Falling Rocket",
+        "artist": "James Abbott McNeill Whistler"
+      },
+      {
+        "title": "Sunrise (Marine)",
+        "artist": "Eugène Boudin"
+      }
+    ],
+    "glossary": [
+      {
+        "term": "Impressionism",
+        "definition": "An art movement focused on capturing the fleeting sensory effect of a scene — the 'impression' — rather than a precise depiction."
+      },
+      {
+        "term": "Luminance",
+        "definition": "The perceived brightness of a color, separate from its actual hue or saturation."
+      }
+    ],
+    "artwork_box": {
+      "x": 0,
+      "y": 0,
+      "w": 1,
+      "h": 1
+    },
+    "demo": false,
+    "lang": "en",
+    "level": "medium"
+  },
+  "artwork-7": {
+    "recognized": true,
+    "confidence": 1,
+    "title": "Among the Sierra Nevada, California",
+    "artist": "Albert Bierstadt",
+    "artist_life": "1830–1902",
+    "year": "1868",
+    "medium": "Oil on canvas",
+    "dimensions": "183 × 305 cm",
+    "location": "Smithsonian American Art Museum, Washington D.C.",
+    "provenance": "Commissioned by a British railway magnate, it toured Europe as a stunning advertisement for the American West.",
+    "hook": "This isn't a real place — it's a fantasy of the American West, painted in a London studio to look like the Garden of Eden.",
+    "story": "This is the American continent as a divine promise. A herd of deer drinks from a placid lake, entirely untouched by human hands, while the sun breaks through the clouds like a benediction. It's a vision of nature as a cathedral, painted to convince a weary post-Civil War nation, and the world, of America's boundless, God-given potential.",
+    "scene_description": "You are standing on a grassy shore, the air crisp and cool. Before you, a perfectly still lake mirrors the sky, its surface broken only by a family of deer drinking at the water's edge. To your left, a colossal granite cliff face plunges into the water, a waterfall cascading down its side, while ahead, the valley opens up to reveal snow-dusted peaks bathed in an almost supernatural golden light.",
+    "brushwork": "The brushwork is almost invisible, polished to a high gloss to erase the artist's hand. Bierstadt wanted you to forget you were looking at paint and feel like you were looking through a window onto a perfect world.",
+    "materiality": "Bierstadt used thin glazes of oil paint, layering them to create that incredible sense of glowing, atmospheric light. The effect is a deep, cinematic space that pulls you in, making the light itself feel like a physical presence.",
+    "scale_note": "This canvas is ten feet wide — as long as a small car. It was designed to be an immersive, theatrical experience.",
+    "palette": [
+      "golden ochre",
+      "deep umber",
+      "silver grey",
+      "forest green",
+      "snow white"
+    ],
+    "palette_notes": [
+      "The divine light breaking through the clouds, the painting's emotional core.",
+      "The deep shadows of the foreground, creating a stage for the scene.",
+      "The placid water of the lake, reflecting the heavenly light.",
+      "The sliver of untamed wilderness on the right, a hint of the sublime forest.",
+      "The distant peaks, suggesting purity and an insurmountable, majestic scale."
+    ],
+    "palette_hex": [
+      "#ca9c33",
+      "#40291b",
+      "#a8a8b1",
+      "#316d44",
+      "#ebebf0"
+    ],
+    "symbolism": [
+      {
+        "detail": "Sun breaking through clouds",
+        "meaning": "This is not just sunlight; it's a representation of divine light, a sign of God's favor upon the American continent. This is Manifest Destiny rendered in paint.",
+        "box": {
+          "x": 0.24,
+          "y": 0.03,
+          "w": 0.43,
+          "h": 0.35
+        }
+      },
+      {
+        "detail": "Deer by the water",
+        "meaning": "The animals represent nature in its pure, undisturbed state. They are calm and peaceful, living in this Eden before the disruptive arrival of civilization.",
+        "box": {
+          "x": 0.655,
+          "y": 0.78,
+          "w": 0.205,
+          "h": 0.1
+        }
+      },
+      {
+        "detail": "Still, reflective lake",
+        "meaning": "The mirror-like water symbolizes tranquility, purity, and a world in perfect harmony. It creates a perfect reflection of the heavens above, literally linking the earth to the divine.",
+        "box": {
+          "x": 0.25,
+          "y": 0.7,
+          "w": 0.4,
+          "h": 0.25
+        }
+      }
+    ],
+    "hidden_details": [
+      "Bierstadt never actually saw this exact view; he stitched it together from sketches made on expeditions, creating an idealized composite that was more dramatic than any single real place.",
+      "The painting was created in his London studio, thousands of miles from the landscape it depicts.",
+      "Look closely at the foreground—the level of botanical and geological detail is meticulous, designed to give this fantasy a grounding in scientific reality."
+    ],
+    "process": "Bierstadt worked from dozens of 'en plein air' oil sketches and photographs he took on his travels, but the final, massive canvas was composed in the studio. He would project his images onto the canvas to get the composition just right.",
+    "why_made": "This was part of a series of monumental landscapes that made Bierstadt the most famous (and highest-paid) painter in America. These works were exhibited like blockbuster movies, with audiences paying an admission fee to see a single painting unveiled in a dramatically lit room.",
+    "legacy": "Bierstadt's epic, romanticized visions of the West helped shape the American popular imagination and fueled both westward expansion and the creation of the National Park system.",
+    "debates": "Critics at the time, and historians since, have debated whether Bierstadt's work is sublime art or spectacular kitsch—a masterful depiction of nature or a grandiose advertisement for American exceptionalism.",
+    "style": "Hudson River School",
+    "mood": "Awe-inspiring and serene",
+    "similar_works": [
+      {
+        "title": "The Rocky Mountains, Lander's Peak",
+        "artist": "Albert Bierstadt"
+      },
+      {
+        "title": "The Heart of the Andes",
+        "artist": "Frederic Edwin Church"
+      },
+      {
+        "title": "The Oxbow",
+        "artist": "Thomas Cole"
+      }
+    ],
+    "glossary": [
+      {
+        "term": "Hudson River School",
+        "definition": "A mid-19th century American art movement of landscape painters whose work celebrated the American wilderness as a reflection of divine power."
+      },
+      {
+        "term": "Glaze",
+        "definition": "A thin, transparent layer of paint applied over another layer to modify the color and create a sense of depth and luminosity."
+      },
+      {
+        "term": "Manifest Destiny",
+        "definition": "The 19th-century belief that the United States was destined by God to expand across the North American continent."
+      }
+    ],
+    "artwork_box": {
+      "x": 0,
+      "y": 0,
+      "w": 1,
+      "h": 1
+    },
+    "demo": false,
+    "lang": "en",
+    "level": "medium"
+  },
+  "artwork-8": {
+    "recognized": true,
+    "confidence": 1,
+    "title": "The Hay Wain",
+    "artist": "John Constable",
+    "artist_life": "1776–1837",
+    "year": "1821",
+    "medium": "oil on canvas",
+    "dimensions": "130.2 × 185.4 cm",
+    "location": "The National Gallery, London",
+    "provenance": "After dazzling critics in Paris, it was bought back by an Englishman and gifted to the nation, cementing its place as a national treasure.",
+    "hook": "This isn't just a landscape; it's a six-foot-wide memory of a world that was already vanishing.",
+    "story": "This is the sound of a summer afternoon in Suffolk, a place the artist knew so intimately it was in his bones. A hay cart—a wain—crosses the river to cool its wooden wheels, which would swell and tighten the iron rims. It's a scene of quiet, everyday work, but for Constable, it was a profound emotional statement about the permanence of nature in the face of the Industrial Revolution.",
+    "scene_description": "You're standing on the muddy bank of the River Stour, the air thick with the smell of damp earth and summer foliage. To your left, a sun-dappled cottage nestles among the trees, while ahead, the gentle splash of a horse-drawn cart crossing the ford breaks the afternoon quiet. The sky overhead is vast and alive, a drama of sun and approaching rain.",
+    "brushwork": "Look closely and you'll see the paint isn't smooth; it's built up in layers, scraped with a palette knife, and flecked with dabs of pure white to make the light on the water and leaves actually sparkle.",
+    "materiality": "Constable painted this on a six-foot canvas, a size usually reserved for epic battles or biblical scenes. He was making a radical statement: that the beauty of the English countryside was as noble a subject as any king or god.",
+    "scale_note": "At over six feet wide, it's designed to fill your entire field of vision, pulling you into the scene as if you could step right into the cool water.",
+    "palette": [
+      "lush summer green",
+      "earthy brown",
+      "storm-cloud grey",
+      "cerulean blue",
+      "terracotta red"
+    ],
+    "palette_notes": [
+      "The colour of a landscape at its peak, just before the harvest.",
+      "The muddy riverbank and the wooden cart, grounding the scene in reality.",
+      "These aren't gentle clouds; they're full of movement and the threat of a summer shower, adding drama.",
+      "Patches of clear sky breaking through, a sign of hope and fleeting sunshine.",
+      "The warm roof of the cottage, a small point of human warmth and domesticity."
+    ],
+    "palette_hex": [
+      "#3f8f56",
+      "#6b4a32",
+      "#8a8a92",
+      "#2b74cc",
+      "#ba4d35"
+    ],
+    "symbolism": [
+      {
+        "detail": "Willy Lott's Cottage",
+        "meaning": "A symbol of stability and continuity. The real-life tenant, Willy Lott, was born in this house and lived there for over 80 years, becoming a human anchor to a timeless way of life.",
+        "box": {
+          "x": 0.01,
+          "y": 0.31,
+          "w": 0.24,
+          "h": 0.39
+        }
+      },
+      {
+        "detail": "The Hay Wain",
+        "meaning": "The cart represents the dignity of agricultural labor and humanity's harmonious relationship with nature, a world Constable felt was being threatened by industrialization.",
+        "box": {
+          "x": 0.47,
+          "y": 0.6,
+          "w": 0.25,
+          "h": 0.2
+        }
+      },
+      {
+        "detail": "The Sky",
+        "meaning": "For Constable, the sky was the 'chief organ of sentiment.' This is no mere backdrop; its turbulent clouds and patches of sun dictate the entire mood of the painting, full of motion and feeling.",
+        "box": {
+          "x": 0,
+          "y": 0,
+          "w": 1,
+          "h": 0.5
+        }
+      }
+    ],
+    "hidden_details": [
+      "A small dog on the riverbank barks at the cart, adding a touch of sound and life to the still scene.",
+      "In the sunlit meadow on the far right, you can just make out tiny figures of haymakers at work.",
+      "To the left of the cottage, a woman can be seen by the river, possibly washing clothes or fetching water."
+    ],
+    "process": "Before painting this, Constable created a full-size, six-foot sketch in oil to work out the composition—a version now in a different museum that feels even more alive and spontaneous than the final work.",
+    "why_made": "This was not a commission. It was painted for the annual Royal Academy exhibition to prove that humble English landscape could be as powerful and monumental as the grand historical paintings that dominated the art world.",
+    "legacy": "Though it failed to sell in London, it won a gold medal at the Paris Salon of 1824, electrifying French painters like Delacroix and kickstarting a new, more naturalistic movement in landscape art.",
+    "debates": "Art historians still debate whether this is a true-to-life snapshot or an idealized, nostalgic vision of a rural England that was already being transformed by the Industrial Revolution.",
+    "style": "English Romanticism",
+    "mood": "Nostalgic and peaceful, yet dramatic",
+    "similar_works": [
+      {
+        "title": "Salisbury Cathedral from the Meadows",
+        "artist": "John Constable"
+      },
+      {
+        "title": "The Fighting Temeraire",
+        "artist": "J. M. W. Turner"
+      },
+      {
+        "title": "The Gleaners",
+        "artist": "Jean-François Millet"
+      },
+      {
+        "title": "View of Dedham",
+        "artist": "Thomas Gainsborough"
+      }
+    ],
+    "glossary": [
+      {
+        "term": "palette knife",
+        "definition": "A thin, flexible steel blade used by artists to mix or apply paint, often creating a thick, textured surface."
+      }
+    ],
+    "artwork_box": {
+      "x": 0,
+      "y": 0,
+      "w": 1,
+      "h": 1
+    },
+    "demo": false,
+    "lang": "en",
+    "level": "medium"
+  },
+  "artwork-9": {
+    "recognized": true,
+    "confidence": 1,
+    "title": "The Fighting Temeraire, tugged to her last berth to be broken up, 1838",
+    "artist": "J. M. W. Turner",
+    "artist_life": "1775–1851",
+    "year": "1839",
+    "medium": "Oil on canvas",
+    "dimensions": "90.7 × 121.6 cm",
+    "location": "The National Gallery, London",
+    "provenance": "The artist, who called it his 'darling', refused to sell it and bequeathed it to the British nation upon his death.",
+    "hook": "This isn't just a painting of a ship; it's a funeral for an entire era.",
+    "story": "This is the final voyage of the HMS Temeraire, a celebrated hero of the Battle of Trafalgar, now being towed to the scrapyard by a grimy steam tug. The grand old sailing ship is a pale ghost of its former self, pulled to its doom by the very industrial force that has made it obsolete. Turner captures a moment of profound, heartbreaking change — the sun setting on the age of sail and the dawn of the machine age.",
+    "scene_description": "You are floating on the calm, glassy water of the Thames as the sun bleeds across the horizon, filling the air with a warm, hazy light. To your left, the magnificent old warship glides past like a phantom, its tall masts reaching for a sky that's already fading into twilight. The only sounds are the rhythmic chug of the steam tug and the gentle lapping of water against your boat.",
+    "brushwork": "Turner has attacked the canvas, building up the sunset with a palette knife and scumbling the clouds with his fingers to create a vortex of light and atmosphere. The ships themselves are rendered with finer brushes, but the overall effect is one of controlled chaos, conveying the raw emotion of the moment rather than a precise nautical record.",
+    "materiality": "That explosive sunset is painted with new industrial pigments like chrome yellow, which gave Turner a brilliance his predecessors could only dream of. He uses the very chemistry of the new industrial age to paint an elegy for the world it was replacing.",
+    "scale_note": "It's a grand landscape, about the width of a large television screen, big enough to pull you into its hazy, melancholic light.",
+    "palette": [
+      "fiery orange",
+      "ghostly white",
+      "sooty black",
+      "pale cerulean",
+      "murky ochre"
+    ],
+    "palette_notes": [
+      "The emotional heart of the painting, a final blaze of glory for a dying age.",
+      "The colour of memory and phantoms, making the heroic ship seem already gone.",
+      "The colour of the new industrial age — squat, powerful, and belching smoke.",
+      "A cool, quiet note of melancholy in the sky, hinting at the coming night.",
+      "The colour of the industrial river, reflecting the sunset but tainted with grime."
+    ],
+    "palette_hex": [
+      "#e0822b",
+      "#ebebf0",
+      "#17171c",
+      "#87bde0",
+      "#c0892e"
+    ],
+    "symbolism": [
+      {
+        "detail": "The Fighting Temeraire",
+        "meaning": "The old world: a symbol of past glory, heroism, and the romantic age of sail, now rendered obsolete and ghostly.",
+        "box": {
+          "x": 0.08,
+          "y": 0.2,
+          "w": 0.35,
+          "h": 0.55
+        }
+      },
+      {
+        "detail": "The Steam Tugboat",
+        "meaning": "The new world: a symbol of the industrial revolution — powerful, dirty, and unceremonious, it is the future dragging away the past.",
+        "box": {
+          "x": 0.38,
+          "y": 0.48,
+          "w": 0.2,
+          "h": 0.2
+        }
+      },
+      {
+        "detail": "The Setting Sun",
+        "meaning": "The end of an era. Its dramatic, fiery descent mirrors the final journey of the great ship.",
+        "box": {
+          "x": 0.75,
+          "y": 0.5,
+          "w": 0.2,
+          "h": 0.2
+        }
+      },
+      {
+        "detail": "The Crescent Moon",
+        "meaning": "The beginning of a new era. A pale sliver in the sky, it watches the old world pass as it waits to preside over the new one.",
+        "box": {
+          "x": 0.1,
+          "y": 0.08,
+          "w": 0.05,
+          "h": 0.08
+        }
+      }
+    ],
+    "hidden_details": [
+      "Turner painted the Temeraire with its masts and rigging intact to give it a final, dignified portrait, even though they had been removed before its real-life journey to the scrapyard.",
+      "The ship is being towed east, away from the setting sun, towards the darkness where it will be broken up.",
+      "The painting was voted 'the nation's greatest painting' in a 2005 BBC poll in the UK, a testament to its enduring emotional power."
+    ],
+    "process": "Turner was famous for making last-minute changes to his paintings on 'Varnishing Day' at the Royal Academy. An eyewitness saw him add the red buoy in the foreground with a single dab of paint, a final touch to balance the fiery sunset.",
+    "why_made": "This was a deeply personal work, not a commission. Turner was profoundly affected by the decline of the age of sail and painted this as a powerful allegory for mortality, technological change, and the passing of an era.",
+    "legacy": "The painting is a national icon in Britain, even appearing on the 2020 £20 banknote. Its revolutionary handling of light and atmosphere was a profound influence on later artists, particularly the Impressionists.",
+    "debates": "While the scene is the River Thames, scholars agree that Turner sacrificed geographical accuracy for emotional effect. He compressed the scene and exaggerated the sunset to create a more powerful and symbolic composition.",
+    "style": "Romanticism",
+    "mood": "Elegiac, sublime, and nostalgic",
+    "similar_works": [
+      {
+        "title": "Rain, Steam and Speed – The Great Western Railway",
+        "artist": "J. M. W. Turner"
+      },
+      {
+        "title": "The Slave Ship",
+        "artist": "J. M. W. Turner"
+      },
+      {
+        "title": "Impression, soleil levant",
+        "artist": "Claude Monet"
+      },
+      {
+        "title": "Wanderer above the Sea of Fog",
+        "artist": "Caspar David Friedrich"
+      }
+    ],
+    "glossary": [
+      {
+        "term": "Romanticism",
+        "definition": "An artistic movement emphasizing emotion, individualism, and the sublime power of nature and the past."
+      },
+      {
+        "term": "Scumbling",
+        "definition": "Dragging a dryish brush with a little opaque paint over a surface to create a broken, hazy effect."
+      },
+      {
+        "term": "Elegy",
+        "definition": "A work of art that expresses sorrow or lamentation, especially for something that has passed away."
+      }
+    ],
+    "artwork_box": {
+      "x": 0,
+      "y": 0,
+      "w": 1,
+      "h": 1
+    },
+    "demo": false,
+    "lang": "en",
+    "level": "medium"
+  }
+}

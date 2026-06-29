@@ -56,7 +56,10 @@ async function main() {
   // CJS entry (index.cjs) whose named exports are wrapped under .default when
   // dynamically imported as ESM.
   const viteDir = path.dirname(require.resolve('vite/package.json', { paths: [ARTLENS] }))
-  const viteEsmPath = path.join(viteDir, 'dist/node/index.js')
+  const vitePkg = JSON.parse(fs.readFileSync(path.join(viteDir, 'package.json'), 'utf8'))
+  const viteImport = vitePkg.exports?.['.']?.import
+  const viteEsmSubpath = (typeof viteImport === 'string' ? viteImport : viteImport?.default) ?? 'dist/node/index.js'
+  const viteEsmPath = path.join(viteDir, viteEsmSubpath)
   const { createServer } = await import(pathToFileURL(viteEsmPath).href)
   const sharp = require(require.resolve('sharp', { paths: [ARTLENS] }))
 
@@ -96,13 +99,17 @@ async function main() {
       out[id] = scan.meta
       console.log(`ok — "${scan.meta.title}" / ${scan.meta.artist}`)
     } catch (e) {
-      console.log(`FAILED: ${e?.message || e}`)
+      console.error('FAILED:', e)
     }
   }
 
   await server.close()
   fs.writeFileSync(path.join(ROOT, 'artwork-dossiers.json'), JSON.stringify(out, null, 2) + '\n')
   console.log(`\nWrote artwork-dossiers.json with ${Object.keys(out).length}/9 dossiers.`)
+  if (Object.keys(out).length < 9) {
+    console.error(`Only ${Object.keys(out).length}/9 succeeded — re-run to retry failures.`)
+    process.exit(1)
+  }
 }
 
 main().catch((e) => { console.error(e); process.exit(1) })

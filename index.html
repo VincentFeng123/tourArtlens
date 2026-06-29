@@ -235,13 +235,12 @@ function mountArtwork(artPos, camPos, meta) {
   group.position.copy(artPos);    // painting sits at the captured spot
   group.lookAt(camPos);           // front (+Z) faces the camera's viewing position
 
-  // frame + image (hidden until the texture arrives so no grey placeholder shows)
-  const frame = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ color: 0x0d0d0e, side: THREE.DoubleSide }));
+  // image only — no frame/border (image sits 1 cm proud of the wall, no z-fighting)
   const imgMat = new THREE.MeshBasicMaterial({ color: 0x202020, toneMapped: false, side: THREE.DoubleSide });
   const img = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), imgMat);
   img.position.z = 0.01;
-  frame.visible = false; img.visible = false;
-  group.add(frame, img);
+  img.visible = false;
+  group.add(img);
 
   // placard — small label at the painting's bottom-right (x set once width is known)
   const placeTex = makePlacardTexture(meta.title, meta.credit);
@@ -265,9 +264,8 @@ function mountArtwork(artPos, camPos, meta) {
       const aspect = (tex.image && tex.image.width / tex.image.height) || 0.8;
       const h = IMG_HEIGHT, w = h * aspect;
       img.scale.set(w, h, 1);
-      frame.scale.set(w + FRAME_PAD * 2, h + FRAME_PAD * 2, 1);
       placard.position.x = w / 2 - PLACARD_W / 2;   // right-align under the painting (bottom-right)
-      frame.visible = true; img.visible = true;
+      img.visible = true;
     },
     undefined,
     (e) => console.warn('Artwork texture failed:', meta.image, e)
